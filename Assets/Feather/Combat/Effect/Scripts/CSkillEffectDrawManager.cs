@@ -120,7 +120,6 @@ public class CSkillEffectDrawManager : MonoBehaviour
     // 역병의사
     #region PlagueDoctor
     [Header("BattlefieldMedicine")]
-    [SerializeField] private GameObject _frontBattlefieldMedicine;
     [SerializeField] private GameObject _backBattlefieldMedicine;
     [Header("NoxiousBlast")]
     [SerializeField] private GameObject _hitNoxiousBlast;
@@ -177,11 +176,30 @@ public class CSkillEffectDrawManager : MonoBehaviour
 
         if (skillName == "야전 의술")
         {
+            DrawTargetEffect(draws, _handPrevention, ESelectRoot.Back, actor, ERendererPositionOption.CenterUp);
+
+            Transform target;
+
+            // 발동자가 타겟보다 뒷 랭크게 있다.
+            if (actor == entitiesTr[0])
+            {
+                target = entitiesTr[1];
+            }
+            else
+            {
+                target = entitiesTr[0];
+            }
+
+            DrawTargetEffect(draws, _backBattlefieldMedicine, ESelectRoot.Back, target, ERendererPositionOption.Center);
+
 
         }
         else if (skillName == "실명 기체")
         {
+            GameObject front = Instantiate(_hitBlindingGas, _frontEffect.transform);
+            draws.Add(front);
 
+            SetRiposteSetting(isRiposte, draws);
         }
         else if (skillName == "사인")
         {
@@ -197,6 +215,11 @@ public class CSkillEffectDrawManager : MonoBehaviour
         }
         else if (skillName == "절개")
         {
+            GameObject front = Instantiate(_frontIncision, _frontEffect.transform);
+            DrawBloodEffect(draws, entitiesTr[1], false);
+            draws.Add(front);
+
+            SetRiposteSetting(isRiposte, draws);
 
         }
         else if (skillName == "도를 넘은 과학")
@@ -209,7 +232,10 @@ public class CSkillEffectDrawManager : MonoBehaviour
         }
         else if (skillName == "유독기체 폭발")
         {
+            DrawTargetEffect(draws, _hitNoxiousBlast, ESelectRoot.Front, entitiesTr[1], ERendererPositionOption.CenterDown);
+            DrawBloodEffect(draws, entitiesTr[1], false);
 
+            SetRiposteSetting(isRiposte, draws);
         }
         else if (skillName == "예방 조치")
         {
@@ -414,7 +440,7 @@ public class CSkillEffectDrawManager : MonoBehaviour
         {
             DrawTargetEffect(draws, _frontSlice, ESelectRoot.Front, actor.gameObject.transform, ERendererPositionOption.Center);
             DrawBloodEffect(draws, entitiesTr[1], false);
-        
+
             SetRiposteSetting(isRiposte, draws);
         }
         else if (skillName == "정맥 절개")
@@ -513,7 +539,7 @@ public class CSkillEffectDrawManager : MonoBehaviour
         }
         else if (skillName == "중보병")
         {
-            DrawTargetEffect(draws, _frontCrash , ESelectRoot.Front, riposteEntity.gameObject.transform, ERendererPositionOption.Center);
+            DrawTargetEffect(draws, _frontCrash, ESelectRoot.Front, riposteEntity.gameObject.transform, ERendererPositionOption.Center);
             DrawBloodEffect(draws, actor.gameObject.transform, false);
             SetRiposteSetting(true, draws);
         }

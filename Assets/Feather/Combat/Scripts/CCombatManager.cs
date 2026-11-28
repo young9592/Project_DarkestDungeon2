@@ -1303,10 +1303,9 @@ public class CCombatManager : MonoBehaviour
 
             if (victory)
             {
-                _heroParty.HeroExpeditionState.TryCompleteBattle(_heroParty.RunID, _heroParty.BattleID, _heroParty.HeroList);
                 CPrint.Warn("전투 승리!");
                 _battleEnd = true;
-                StartCoroutine(CoVictory());
+                StartCoroutine(CoBattleDateSave());
                 return;
             }
         }
@@ -1314,13 +1313,25 @@ public class CCombatManager : MonoBehaviour
 
     private IEnumerator CoVictory()
     {
-        yield return new WaitForSeconds(2.0f);
+        yield return new WaitForSeconds(1.0f);
         CSceneFlowManager.Instance.LoadScene(CSceneFlowManager.Instance.ReturnFieldSceneId);
+    }
+    private IEnumerator CoBattleDateSave()
+    {
+        bool battleDateSave = false;
+
+        while (!battleDateSave)
+        {
+            battleDateSave = _heroParty.HeroExpeditionState.TryCompleteBattle(_heroParty.RunID, _heroParty.BattleID, _heroParty.HeroList);
+            yield return null;
+        }
+
+        StartCoroutine(CoVictory());
     }
 
     private IEnumerator CoDefeat()
     {
-        yield return new WaitForSeconds(2.0f);
+        yield return new WaitForSeconds(1.0f);
         CSceneFlowManager.Instance.LoadScene(ESceneId.Title);
 
     }

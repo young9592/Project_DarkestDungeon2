@@ -464,11 +464,9 @@ public class CCombatCameraManager : MonoBehaviour
                 actor.gameObject.GetComponentInChildren<Animator>().speed = 0f;
                 (riposteEntity as CEnemy).TryExecuteConfiguredRiposte(actor);
 
-                CSkillDataSO skillDataSO = riposteEntity.RiposteSkill;
-
-                if (skillDataSO != null)
+                if (riposteEntity.EntityData.Id == "")
                 {
-                    _combatUI.DrawRiposteSkillEffect(skillDataSO.SkillName, actor, riposteEntity);
+                    _combatUI.DrawRiposteSkillEffect("", actor, riposteEntity);
                 }
             }
 
