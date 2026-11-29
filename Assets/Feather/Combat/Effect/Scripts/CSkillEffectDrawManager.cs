@@ -159,6 +159,10 @@ public class CSkillEffectDrawManager : MonoBehaviour
 
     #endregion
 
+    #region ShareSkill
+    [Header("Share Skill")]
+    [SerializeField] private GameObject _paralyzingFearEffect;
+    #endregion
 
 
 
@@ -205,7 +209,13 @@ public class CSkillEffectDrawManager : MonoBehaviour
 
         if (skillName == "이성 부정")
         {
-            DrawTargetEffect(draws, _denialStressEffect, ESelectRoot.Front, actor, ERendererPositionOption.CenterDown);
+            DrawTargetEffect(draws, _denialStressEffect, ESelectRoot.Back, actor, ERendererPositionOption.CenterDown);
+            SetRiposteSetting(isRiposte, draws);
+        }
+
+        if (skillName == "몸 가눌 수 없는 공포")
+        {
+            DrawTargetEffect(draws, _paralyzingFearEffect, ESelectRoot.Back, actor, new Vector2(-0.2f, 1.2f));
             SetRiposteSetting(isRiposte, draws);
         }
     }
@@ -221,6 +231,12 @@ public class CSkillEffectDrawManager : MonoBehaviour
             DrawTargetEffect(draws, _denialHealEffect, ESelectRoot.Front, actor, ERendererPositionOption.CenterDown);
             SetRiposteSetting(isRiposte, draws);
         }
+
+        if (skillName == "몸 가눌 수 없는 공포")
+        {
+            DrawTargetEffect(draws, _paralyzingFearEffect, ESelectRoot.Back, actor, new Vector2(-1f, -0.4f));
+            SetRiposteSetting(isRiposte, draws);
+        }
     }
     private void DenialRangedEffect(List<GameObject> draws, string skillName, Transform actor, List<Transform> entitiesTr, bool isRiposte)
     {
@@ -234,6 +250,12 @@ public class CSkillEffectDrawManager : MonoBehaviour
             DrawTargetEffect(draws, _denialRangeEffect, ESelectRoot.Front, actor, ERendererPositionOption.CenterDown);
             SetRiposteSetting(isRiposte, draws);
         }
+
+        if (skillName == "몸 가눌 수 없는 공포")
+        {
+            DrawTargetEffect(draws, _paralyzingFearEffect, ESelectRoot.Back, actor, new Vector2(-0.4f, -1.2f));
+            SetRiposteSetting(isRiposte, draws);
+        }
     }
     private void DenialMeleeEffect(List<GameObject> draws, string skillName, Transform actor, List<Transform> entitiesTr, bool isRiposte)
     {
@@ -245,6 +267,14 @@ public class CSkillEffectDrawManager : MonoBehaviour
         if (skillName == "무기 부정")
         {
             DrawTargetEffect(draws, _denialMeleeEffect, ESelectRoot.Front, actor, ERendererPositionOption.CenterDown);
+            SetRiposteSetting(isRiposte, draws);
+        }
+
+
+
+        if (skillName == "몸 가눌 수 없는 공포")
+        {
+            DrawTargetEffect(draws, _paralyzingFearEffect, ESelectRoot.Back, actor, new Vector2(-0.8f, -0.3f));
             SetRiposteSetting(isRiposte, draws);
         }
     }
@@ -663,6 +693,22 @@ public class CSkillEffectDrawManager : MonoBehaviour
         SkinnedMeshRenderer renderer = targetEntityTr.GetComponentInChildren<SkinnedMeshRenderer>();
 
         Vector3 vec = renderer != null ? renderer.bounds.center + RendererPosition(renderer, positionOption) : targetEntityTr.position;
+        Vector3 screenPos = _highlightCamera.WorldToScreenPoint(vec);
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(_backCanvas.GetComponent<RectTransform>(), screenPos, _backCanvas.worldCamera, out Vector2 uiLocalPos);
+        hitEnemy.GetComponent<RectTransform>().anchoredPosition = uiLocalPos;
+
+        draws.Add(hitEnemy);
+    }
+
+    // 타겟 이펙트 처리, 같은 스킬 위치 커스텀
+    private void DrawTargetEffect(List<GameObject> draws, GameObject prefab, ESelectRoot drawRoot, Transform targetEntityTr, Vector2 offsetMultiply)
+    {
+        GameObject hitEnemy = Instantiate(prefab, SelectRoot(drawRoot));
+
+        SkinnedMeshRenderer renderer = targetEntityTr.GetComponentInChildren<SkinnedMeshRenderer>();
+
+        Vector3 targetCustomPosition = renderer.bounds.center + Vector3.right * (renderer.bounds.extents.x * offsetMultiply.x) + Vector3.up * (renderer.bounds.extents.y * offsetMultiply.y);
+        Vector3 vec = renderer != null ? targetCustomPosition : targetEntityTr.position;
         Vector3 screenPos = _highlightCamera.WorldToScreenPoint(vec);
         RectTransformUtility.ScreenPointToLocalPointInRectangle(_backCanvas.GetComponent<RectTransform>(), screenPos, _backCanvas.worldCamera, out Vector2 uiLocalPos);
         hitEnemy.GetComponent<RectTransform>().anchoredPosition = uiLocalPos;

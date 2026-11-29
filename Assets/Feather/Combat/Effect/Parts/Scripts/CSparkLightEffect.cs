@@ -67,7 +67,7 @@ public class CSparkLightEffect : CSkillEffectPart
         _tr.Translate(Vector3.right * _moveSpeed * Time.deltaTime, Space.World);
 
         // 스파크 스폰 타이밍
-        if (_sparkSpawnIdx < _sparkSpawnDelay.Count && _sparkSpawnDelay[_sparkSpawnIdx] >= t)
+        if (_sparkSpawnIdx < _sparkSpawnDelay.Count && _sparkSpawnDelay[_sparkSpawnIdx] < t)
         {
             _sparks[_sparkSpawnIdx].SetActive(true);
             _sparkSpawnIdx++;
