@@ -9230,13 +9230,13 @@ MonoBehaviour:
   _frontIncision: {fileID: 1480561062707049091, guid: 212932813cc4dbe42af81895f31fd922, type: 3}
   _handPrevention: {fileID: 9197164865206433740, guid: 8aebab136dd3f28409ce1a91db102522, type: 3}
   _backPrevention: {fileID: 8524927632426153681, guid: d865562e890aa2f43b920b814c068270, type: 3}
-  _denialMeleeEffect: {fileID: 0}
-  _denialRangeEffect: {fileID: 0}
-  _denialHealEffect: {fileID: 0}
-  _denialStressEffect: {fileID: 0}
-  _overwhelmingAnguishHitEffect: {fileID: 0}
-  _overwhelmingAnguishBackEffect: {fileID: 0}
-  _paralyzingFearEffect: {fileID: 0}
+  _denialMeleeEffect: {fileID: 8348019806997462856, guid: 7d1385af9b86322409dfe01b63f65172, type: 3}
+  _denialRangeEffect: {fileID: 1238247137853638447, guid: db479608a0dbac4438ce02efeae975df, type: 3}
+  _denialHealEffect: {fileID: 7088129349301195982, guid: f84cdc90b22d5454bb6cd5c44b097e81, type: 3}
+  _denialStressEffect: {fileID: 2612921437416958284, guid: 587bb6889fa6e7540ad1cbca0e2319b5, type: 3}
+  _overwhelmingAnguishHitEffect: {fileID: 1349027231040677804, guid: c99ebf5dc107f694dbd7cf9e1caf4855, type: 3}
+  _overwhelmingAnguishBackEffect: {fileID: 7698618515079694755, guid: e997d5a85020340479116218727e701b, type: 3}
+  _paralyzingFearEffect: {fileID: 4268810999740439381, guid: 132c752b7c2d5dd458b90de07c8133e9, type: 3}
 --- !u!1 &1135962143
 GameObject:
   m_ObjectHideFlags: 0
