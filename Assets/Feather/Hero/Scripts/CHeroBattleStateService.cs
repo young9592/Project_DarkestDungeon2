@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-public class CHeroBattleStateService
+public partial class CHeroBattleStateService
 {
     private readonly CHeroBattleSaveStore _store;
     private readonly CHeroMasteryService _mastery;
