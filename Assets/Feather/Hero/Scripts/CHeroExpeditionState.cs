@@ -10,6 +10,7 @@ public class CHeroExpeditionState : MonoBehaviour
     [SerializeField] private CHeroMasteryCatalogSO _masteryCatalog;
 
     [Header("New Expedition")]
+    [SerializeField] private CHeroPartySO _defaultParty;
     [SerializeField, Range(1, 100)] private int _startingHealthPercent = 100;
     [SerializeField, Range(0, 9)] private int _startingStress = 0;
 
@@ -22,6 +23,10 @@ public class CHeroExpeditionState : MonoBehaviour
     {
         get { return _masteryCatalog; }
     }
+
+    public CHeroPartySO DefaultParty { get { return _defaultParty; } }
+    public int StartingHealthPercent { get { return _startingHealthPercent; } }
+    public int StartingStress { get { return _startingStress; } }
 
     public CHeroMasteryService Mastery
     {
@@ -66,6 +71,7 @@ public class CHeroExpeditionState : MonoBehaviour
             if (prefab != null && prefab.TryGetComponent(out CHeroExpeditionState settings))
             {
                 _masteryCatalog = settings._masteryCatalog;
+                _defaultParty = settings._defaultParty;
                 _startingHealthPercent = settings._startingHealthPercent;
                 _startingStress = settings._startingStress;
             }
