@@ -90,6 +90,9 @@ public class CCombatManager : MonoBehaviour
     private CIndicator _myTurnIndicator = null;
     private bool _battleEnd = false;
 
+    // 준비완료?
+    private bool _battleReady = false;
+
     // 1챕터 보스 id
     private Dictionary<CEnemy, int> _chapterOneBossId = new Dictionary<CEnemy, int>();
     private bool _firstTurnAction = false;
@@ -113,7 +116,7 @@ public class CCombatManager : MonoBehaviour
     public IReadOnlyList<CEnemy> EnemyParty => _enemyParty.EnemyList;
     public CHeroBattleInput BattleInput => _heroBattleInput;
     public bool TestBattleOption => _testBattleScene;
-    public bool BattleReady => _roundState == RoundState.Ready;
+    public bool BattleReady => _battleReady;
     public string CurrentActionSkillName => _currentActionSkillData.SkillName;
     #endregion
 
@@ -170,7 +173,7 @@ public class CCombatManager : MonoBehaviour
         // 히어로와 적들의 파티가 생성 완료 되었는가?
         else if (_roundState == RoundState.Wait)
         {
-            if (_entityList.Count == _combatUI.EntitiesState.Count && _entityList.Count != 0)
+            if (_battleReady)
             {
                 _roundState = RoundState.Ready;
             }
@@ -250,6 +253,7 @@ public class CCombatManager : MonoBehaviour
             _debugMenu.Initialize();
             _combatUI.OnEnterEffect();
             StartCoroutine(_combatCameraManager.CoCameraZoomIn());
+            _battleReady = true;
         }
         else
         {

@@ -20,7 +20,7 @@ public class CStageCoachFollowCamera : MonoBehaviour
     [Header("Option")]
     [SerializeField] private Vector3 _thirdOffset = new Vector3(0, 10, -20);
     [SerializeField] private float _rotX = 15f;
-    [SerializeField] private float _delay = 3f;
+    [SerializeField] private float _delay = 4f;
     #endregion
 
     #region Field
@@ -65,7 +65,7 @@ public class CStageCoachFollowCamera : MonoBehaviour
                 float t = Mathf.Clamp01(1f - (_nextTime - Time.time) / _delay );
                 _camTr.position = Vector3.Lerp(_innInit, _innDesire, t);
 
-                if (_nextTime > Time.time + 2f)
+                if (_nextTime >= Time.time + 1f)
                 {
                     CSceneFlowManager.Instance.LoadScene(_nextCustomDesire);
                 }

@@ -941,7 +941,7 @@ MonoBehaviour:
   _horseAudio: {fileID: 6485082598362749744}
   _bodyAudio: {fileID: 338808428114978208}
   _maxSpeed: 15
-  _rotatePower: 0.01
+  _rotatePower: 0.02
 --- !u!114 &2516266164439703360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -979,7 +979,7 @@ MonoBehaviour:
   _target: {fileID: 2657135148460944565}
   _thirdOffset: {x: 0, y: 8, z: -16}
   _rotX: 15
-  _delay: 3
+  _delay: 4
 --- !u!114 &6485082598362749744
 MonoBehaviour:
   m_ObjectHideFlags: 0

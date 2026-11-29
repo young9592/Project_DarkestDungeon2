@@ -3854,7 +3854,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _entityRoot: {fileID: 977538913}
-  _heroPartyPreset: {fileID: 11400000, guid: e268499108ead2e42b10c248c2ba99b7, type: 2}
+  _heroPartyPreset: {fileID: 11400000, guid: c4c059fbaaa05ef46aeaf90e2766e13b, type: 2}
   _heroRankPosition:
   - {fileID: 1592749159}
   - {fileID: 264886586}
@@ -3889,7 +3889,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _entityRoot: {fileID: 977538913}
-  _enemyPartyPreset: {fileID: 11400000, guid: 13c623348b0a8ab46852d53e12daf48a, type: 2}
+  _enemyPartyPreset: {fileID: 11400000, guid: 8af1ceece1a2c6e4db4defc89f29b1a9, type: 2}
   _enemyRankPosition:
   - {fileID: 262786187}
   - {fileID: 494506457}
@@ -11777,6 +11777,10 @@ MonoBehaviour:
   _frontIncision: {fileID: 1480561062707049091, guid: 212932813cc4dbe42af81895f31fd922, type: 3}
   _handPrevention: {fileID: 9197164865206433740, guid: 8aebab136dd3f28409ce1a91db102522, type: 3}
   _backPrevention: {fileID: 8524927632426153681, guid: d865562e890aa2f43b920b814c068270, type: 3}
+  _denialMeleeEffect: {fileID: 8348019806997462856, guid: 7d1385af9b86322409dfe01b63f65172, type: 3}
+  _denialRangeEffect: {fileID: 1238247137853638447, guid: db479608a0dbac4438ce02efeae975df, type: 3}
+  _denialHealEffect: {fileID: 7088129349301195982, guid: f84cdc90b22d5454bb6cd5c44b097e81, type: 3}
+  _denialStressEffect: {fileID: 2612921437416958284, guid: 587bb6889fa6e7540ad1cbca0e2319b5, type: 3}
 --- !u!1 &1304939398
 GameObject:
   m_ObjectHideFlags: 0

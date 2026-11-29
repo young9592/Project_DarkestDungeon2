@@ -132,19 +132,43 @@ public class CSkillEffectDrawManager : MonoBehaviour
     [SerializeField] private GameObject _backPrevention;
     #endregion
 
+    #region Melee
+    // 근접 자물쇠
+    [Header("Denial Melee")]
+    [SerializeField] private GameObject _denialMeleeEffect;
+    #endregion
+
+    #region Range
+    [Header("Denial Range")]
+    [SerializeField] private GameObject _denialRangeEffect;
+    // 원거리 자물쇠
+
+    #endregion
+
+    #region Heal
+    [Header("Denial Heal")]
+    [SerializeField] private GameObject _denialHealEffect;
+    // 치유 자물쇠
+
+    #endregion
+
+    #region Stress
+    [Header("Denial Stress")]
+    [SerializeField] private GameObject _denialStressEffect;
+    // 스트레스 자물쇠
+
+    #endregion
+
+
+
+
     // 잃은 영혼
 
     // 구울
 
     // 광신도들
 
-    // 근접 자물쇠
 
-    // 원거리 자물쇠
-
-    // 치유 자물쇠
-
-    // 스트레스 자물쇠
 
 
     #endregion
@@ -157,16 +181,77 @@ public class CSkillEffectDrawManager : MonoBehaviour
     {
         List<GameObject> draws = new List<GameObject>();
 
+        // Hero
         HighWayManEffect(draws, skillName, actor, entitiesTr, isRiposte);
         ManAtArmsEffect(draws, skillName, actor, entitiesTr, isRiposte);
         GraveRobberEffect(draws, skillName, actor, entitiesTr, isRiposte);
         PlagueDoctorEffect(draws, skillName, actor, entitiesTr, isRiposte);
 
         // Monster
+        DenialMeleeEffect(draws, skillName, actor, entitiesTr, isRiposte);
+        DenialRangedEffect(draws, skillName, actor, entitiesTr, isRiposte);
+        DenialHealthEffect(draws, skillName, actor, entitiesTr, isRiposte);
+        DenialStressEffect(draws, skillName, actor, entitiesTr, isRiposte);
 
         _draws.AddRange(draws);
     }
+    // Enemy Effect
+    private void DenialStressEffect(List<GameObject> draws, string skillName, Transform actor, List<Transform> entitiesTr, bool isRiposte)
+    {
+        if (actor.gameObject.GetComponent<CEntity>().EntityData.Id != "enemy_denial_stress")
+        {
+            return;
+        }
 
+        if (skillName == "이성 부정")
+        {
+            DrawTargetEffect(draws, _denialStressEffect, ESelectRoot.Front, actor, ERendererPositionOption.CenterDown);
+            SetRiposteSetting(isRiposte, draws);
+        }
+    }
+    private void DenialHealthEffect(List<GameObject> draws, string skillName, Transform actor, List<Transform> entitiesTr, bool isRiposte)
+    {
+        if (actor.gameObject.GetComponent<CEntity>().EntityData.Id != "enemy_denial_health")
+        {
+            return;
+        }
+
+        if (skillName == "기백 부정")
+        {
+            DrawTargetEffect(draws, _denialHealEffect, ESelectRoot.Front, actor, ERendererPositionOption.CenterDown);
+            SetRiposteSetting(isRiposte, draws);
+        }
+    }
+    private void DenialRangedEffect(List<GameObject> draws, string skillName, Transform actor, List<Transform> entitiesTr, bool isRiposte)
+    {
+        if (actor.gameObject.GetComponent<CEntity>().EntityData.Id != "enemy_denial_ranged")
+        {
+            return;
+        }
+
+        if (skillName == "겨냥 부정")
+        {
+            DrawTargetEffect(draws, _denialRangeEffect, ESelectRoot.Front, actor, ERendererPositionOption.CenterDown);
+            SetRiposteSetting(isRiposte, draws);
+        }
+    }
+    private void DenialMeleeEffect(List<GameObject> draws, string skillName, Transform actor, List<Transform> entitiesTr, bool isRiposte)
+    {
+        if (actor.gameObject.GetComponent<CEntity>().EntityData.Id != "enemy_denial_melee")
+        {
+            return;
+        }
+
+        if (skillName == "무기 부정")
+        {
+            DrawTargetEffect(draws, _denialMeleeEffect, ESelectRoot.Front, actor, ERendererPositionOption.CenterDown);
+            SetRiposteSetting(isRiposte, draws);
+        }
+    }
+
+
+
+    // Hero Effect
     private void PlagueDoctorEffect(List<GameObject> draws, string skillName, Transform actor, List<Transform> entitiesTr, bool isRiposte)
     {
         if (actor.gameObject.GetComponent<CEntity>().EntityData.Id != "hero_plague_doctor")
@@ -404,7 +489,6 @@ public class CSkillEffectDrawManager : MonoBehaviour
 
 
     }
-
     private void HighWayManEffect(List<GameObject> draws, string skillName, Transform actor, List<Transform> entitiesTr, bool isRiposte)
     {
         if (actor.gameObject.GetComponent<CEntity>().EntityData.Id != "hero_highwayman")

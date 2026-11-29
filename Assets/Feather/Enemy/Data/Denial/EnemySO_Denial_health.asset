@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: EnemySO_Denial_health
   m_EditorClassIdentifier: 
   _id: enemy_denial_health
-  _name: Padlock of Wasting
+  _name: "\uD669\uD3D0\uC758 \uC790\uBB3C\uC1E0"
   _maxHealth: 55
   _speed: 1
   _resistance:
@@ -31,6 +31,8 @@ MonoBehaviour:
   _portraitTurnOrder: {fileID: 21300000, guid: cf6c1f218f9f1a64e87c443593eefb6d, type: 3}
   _portraitInfo: {fileID: 21300000, guid: 4075a19c9404c6749a82514af31e5ce6, type: 3}
   _skillSlotBackground: {fileID: 0}
+  _enemyCategory: 4
+  _enemyTypeDisplayName: "\uC6B0\uC8FC\uC801"
   _formationSize: 1
   _deathDoorCount: 0
   _leavesCorpse: 0
@@ -40,6 +42,7 @@ MonoBehaviour:
   _corpseWidth: 0.014
   _skillRules: []
   _targetSelection: 0
+  _comboPrioritySkill: {fileID: 0}
   _startingToken: 0
   _startingTokenCount: 0
   _extraStartingTokenChance: 0

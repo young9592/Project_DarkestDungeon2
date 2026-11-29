@@ -19,8 +19,7 @@ public class CSceneFlowManager : MonoBehaviour
 
     [Header("Progress Bar")]
     [SerializeField] private GameObject _progressPanel;
-    [SerializeField] private Image _progressBar;
-    [SerializeField] private TextMeshProUGUI _loadingText;
+    [SerializeField] private GameObject _prograssTorch;
 
     [Header("Transition")]
     [SerializeField] private CSceneTransition _transition;
@@ -173,29 +172,47 @@ public class CSceneFlowManager : MonoBehaviour
         // 사전작업
         PrevLoadSetting(prevId, id);
 
-        // TODO : 횃불 로딩창 변경필요
-        _loadingText.text = "로딩중...";
         _progressPanel.SetActive(true);
+
+        // Loading
+        float delay = 0.3f;
+        float nextTime = Time.time + delay;
+
+        RectTransform prograssRectTr = _prograssTorch.GetComponent<RectTransform>();
+
+        while (nextTime > Time.time)
+        {
+            float t = Mathf.Clamp01(1f - (nextTime - Time.time) / delay);
+            prograssRectTr.localScale = Vector3.Lerp(Vector3.zero, Vector3.one, t);
+
+            yield return null;
+        }
 
         AsyncOperation op = SceneManager.LoadSceneAsync(sceneName);
         CombatBackgroundLoad(prevId, id, out AsyncOperation op2);
 
         while (op.progress < 0.9f)
         {
-            _progressBar.fillAmount = op.progress;
             yield return null;
         }
 
         while (op2 != null && op2.progress < 0.9f)
         {
-            _progressBar.fillAmount = op2.progress;
             yield return null;
         }
 
-        // TODO : 횃불 로딩창 변경필요
-        _progressBar.fillAmount = (op2 == null) ? op.progress : op2.progress;
+        // Loading
+        nextTime = Time.time + delay;
+
+        while (nextTime > Time.time)
+        {
+            float t = Mathf.Clamp01(1f - (nextTime - Time.time) / delay);
+            prograssRectTr.localScale = Vector3.Lerp(Vector3.one, Vector3.zero, t);
+
+            yield return null;
+        }
+
         _progressPanel.SetActive(false);
-        _loadingText.text = "";
 
         SyncCursorToCurrentScene();
 
@@ -210,7 +227,6 @@ public class CSceneFlowManager : MonoBehaviour
             yield return _fadeCoroutine;
             _loadPanel.SetActive(false);
             NextLoadSetting(prevId, id);
-            _isLoading = false;
         }
         else
         {
@@ -218,10 +234,10 @@ public class CSceneFlowManager : MonoBehaviour
             _fadeCoroutine = StartCoroutine(_transition.CoFadeIn(prevId, id, _loadPanel));
             yield return _fadeCoroutine;
             _loadPanel.SetActive(false);
-            _isLoading = false;
+
         }
 
-
+        _isLoading = false;
     }
 
 
@@ -283,17 +299,6 @@ public class CSceneFlowManager : MonoBehaviour
         if (prevId == ESceneId.Battle && (nextId == ESceneId.Valley || nextId == ESceneId.Sprawl))
         {
             ReturnField();
-        }
-
-        if (prevId == ESceneId.Sprawl && nextId == ESceneId.Title)
-        {
-            bool trySceneName = _catalog.TryGetSceneName(_addtiveSceneId, out string sceneName);
-
-            if (trySceneName)
-            {
-                SceneManager.UnloadSceneAsync(sceneName);
-            }
-
         }
     }
 

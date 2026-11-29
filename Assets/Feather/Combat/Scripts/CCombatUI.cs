@@ -895,6 +895,7 @@ public class CCombatUI : MonoBehaviour
         CEnemyDataSO enemyDataSO = enemy.EnemyData;
 
         _enemyName.text = enemyDataSO.Name;
+        _enemyType.text = enemyDataSO.EnemyTypeDisplayName;
         _enemyPortrait.GetComponent<Image>().sprite = enemyDataSO.PortraitInfo;
         _enemyMaxHealth.text = enemyDataSO.MaxHealth.ToString();
         _enemyCurHealth.text = enemy.CurrentHp.ToString();
