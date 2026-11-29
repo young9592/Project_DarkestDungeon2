@@ -139,24 +139,26 @@ public class CSkillEffectDrawManager : MonoBehaviour
     #endregion
 
     #region Range
+    // 원거리 자물쇠
     [Header("Denial Range")]
     [SerializeField] private GameObject _denialRangeEffect;
-    // 원거리 자물쇠
 
     #endregion
 
     #region Heal
+    // 치유 자물쇠
     [Header("Denial Heal")]
     [SerializeField] private GameObject _denialHealEffect;
-    // 치유 자물쇠
 
     #endregion
 
     #region Stress
+    // 스트레스 자물쇠
     [Header("Denial Stress")]
     [SerializeField] private GameObject _denialStressEffect;
-    // 스트레스 자물쇠
 
+    [SerializeField] private GameObject _overwhelmingAnguishHitEffect;
+    [SerializeField] private GameObject _overwhelmingAnguishBackEffect;
     #endregion
 
     #region ShareSkill
@@ -296,7 +298,7 @@ public class CSkillEffectDrawManager : MonoBehaviour
             Transform target;
 
             // 발동자가 타겟보다 뒷 랭크게 있다.
-            if (actor == entitiesTr[0])
+            if (actor == entitiesTr[0] && entitiesTr.Count != 1)
             {
                 target = entitiesTr[1];
             }

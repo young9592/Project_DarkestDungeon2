@@ -24,7 +24,6 @@ public class CHeroParty : MonoBehaviour
     private CHeroExpeditionState _expeditionState = null;
     private string _runID;
     private string _battleID;
-    private static int _battleCount = 0;
     #endregion
 
     #region Property
@@ -35,8 +34,6 @@ public class CHeroParty : MonoBehaviour
     public CHeroExpeditionState HeroExpeditionState => _expeditionState;
     public string RunID => _runID;
     public string BattleID => _battleID;
-
-    public static int BattleCount => _battleCount;
     #endregion
 
     public void LoadParty()
@@ -88,17 +85,19 @@ public class CHeroParty : MonoBehaviour
 
             CPlayer hero = heroPrefab.GetComponent<CPlayer>();
 
-            hero.TryEquipLoadout(_heroPartyPreset.Members[i].Loadout);
+            if (gameObject.scene.name == "Battle")
+            {
+                
+            }
+            else
+            {
+                hero.TryEquipLoadout(_heroPartyPreset.Members[i].Loadout);
+            }
 
             // 리스트 추가
             _heroList.Add(hero);
 
             _rankList.Add(hero.CurrentRank, hero);
-        }
-
-        if (_battleCount == 0)
-        {
-            _expeditionState.TryStartExpedition(_heroList, 5);
         }
 
         _expeditionState.TryPrepareNextBattle(_heroList);
@@ -390,12 +389,5 @@ public class CHeroParty : MonoBehaviour
             }
         }
         */
-    }
-
-    public static bool ResetBattleState()
-    {
-        _battleCount = 0;
-
-        return _battleCount == 0;
     }
 }

@@ -632,6 +632,8 @@ public class CCombatUI : MonoBehaviour
     // 스킬 선택
     private void OnSelectSkill(int idx)
     {
+        CPrint.Log($"{idx} 스킬 선택");
+
         if (TurnEntity == null)
         {
             return;
@@ -651,7 +653,7 @@ public class CCombatUI : MonoBehaviour
 
 
         // 히어로가 장착한 스킬보다 높은 인덱스 가져오려고 하면 return
-        if (idx > hero.EquippedSkills.Count)
+        if (idx >= hero.EquippedSkills.Count)
         {
             return;
         }
@@ -817,6 +819,12 @@ public class CCombatUI : MonoBehaviour
 
         for (int i = 0; i < _skillSlot.Count; i++)
         {
+            if (hero.EquippedSkills.Count <= i)
+            {
+                _skillSlot[i].SetActive(false);
+                continue;
+            }
+
             if (_isDoubleTapAfter && i >= 1)
             {
                 _skillSlot[i].SetActive(false);
