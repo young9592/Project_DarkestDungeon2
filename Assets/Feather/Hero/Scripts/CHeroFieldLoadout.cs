@@ -54,11 +54,32 @@ public class CHeroFieldLoadout : MonoBehaviour
 
     public bool TryOpen()
     {
-        _notice = "Skill editing is available in the Valley and Sprawl.";
-        if (!isActiveAndEnabled || !IsField(gameObject.scene) || IsEditing || _expeditionState == null) return Notify(false);
+        if (!isActiveAndEnabled)
+        {
+            _notice = "장착 편집 컴포넌트가 비활성 상태입니다.";
+            return Notify(false);
+        }
+        if (!IsField(gameObject.scene))
+        {
+            _notice = "장착 편집은 계곡·교외에서만 가능합니다. 컴포넌트 씬: "
+                + gameObject.scene.name + ", 활성 씬: " + SceneManager.GetActiveScene().name;
+            return Notify(false);
+        }
+        if (IsEditing)
+        {
+            _notice = "이미 장착 스킬을 편집 중입니다. 기존 선택을 유지합니다. 창을 닫을 때 Cancel()을 호출해 주세요.";
+            return Notify(false);
+        }
+        if (_expeditionState == null)
+        {
+            _notice = "원정 상태 컴포넌트 연결이 없습니다.";
+            return Notify(false);
+        }
         if (!_expeditionState.InitializeDefaultCatalog())
         {
             _notice = _expeditionState.Notice;
+            if (string.IsNullOrEmpty(_notice))
+                _notice = "원정 설정을 초기화할 수 없습니다. 강화 카탈로그와 저장 상태를 확인해 주세요.";
             return Notify(false);
         }
         CHeroBattleStateService service = _expeditionState.Service;
