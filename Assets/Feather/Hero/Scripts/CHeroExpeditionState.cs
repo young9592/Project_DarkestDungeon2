@@ -86,7 +86,12 @@ public class CHeroExpeditionState : MonoBehaviour
 
     public bool Initialize(CHeroMasteryCatalogSO catalog)
     {
-        if (_service != null) return _masteryCatalog == catalog && _isInitialized;
+        if (_service != null)
+        {
+            if (_masteryCatalog != catalog) return false;
+            if (!_isInitialized) _isInitialized = _service.TryLoad(out _notice);
+            return _isInitialized;
+        }
         if (catalog == null || !catalog.TryValidate()) return false;
         _masteryCatalog = catalog;
         string masteryPath = Path.Combine(Application.persistentDataPath, "HeroExpedition", "mastery.json");
