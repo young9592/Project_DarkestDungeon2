@@ -110,6 +110,14 @@ public class CHeroExpeditionState : MonoBehaviour
         return true;
     }
 
+    public bool TryStartExpeditionFromParty(CHeroPartySO party, int masteryPoints = 0)
+    {
+        if (!InitializeDefaultCatalog()) return false;
+        return _service.TryStartExpeditionFromParty(Guid.NewGuid().ToString("N"),
+            Guid.NewGuid().ToString("N"), party, masteryPoints,
+            _startingHealthPercent, _startingStress, out _notice);
+    }
+
     public bool TryRecordHeroDeath(string runId, string battleId, CPlayer hero)
     {
         return _service != null && _service.TryRecordHeroDeath(runId, battleId, hero, out _notice);
