@@ -80,11 +80,16 @@ public partial class CHeroBattleStateService
     public bool TryStartExpedition(string runId, string battleId, IReadOnlyList<CPlayer> heroes,
         int masteryPoints, int startingHealthPercent, int startingStress, out string message)
     {
-        message = "Expedition cannot start.";
+        message = "시작 체력은 1~100%, 시작 스트레스는 0~9여야 합니다.";
         if (startingHealthPercent < 1 || startingHealthPercent > 100
             || startingStress < 0 || startingStress > 9) return false;
-        if (!CanUseHeroes(heroes) || string.IsNullOrWhiteSpace(runId) || runId.Length > 128
-            || runId == RunId || masteryPoints < 0) return false;
+        if (!CanUseHeroes(heroes, out message)) return false;
+        message = "새 원정 ID가 비어 있거나 128자를 초과합니다.";
+        if (string.IsNullOrWhiteSpace(runId) || runId.Length > 128) return false;
+        message = "이미 진행 중인 원정과 같은 ID입니다. 새 원정 ID를 사용해 주세요.";
+        if (runId == RunId) return false;
+        message = "시작 강화 포인트는 0 이상이어야 합니다.";
+        if (masteryPoints < 0) return false;
         CHeroBattleSaveData next = new CHeroBattleSaveData
         {
             SaveId = Guid.NewGuid().ToString("N"),
@@ -385,13 +390,38 @@ public partial class CHeroBattleStateService
 
     private bool CanUseHeroes(IReadOnlyList<CPlayer> heroes)
     {
-        if (_isRestoring || heroes == null || heroes.Count < 1 || heroes.Count > 4) return false;
+        return CanUseHeroes(heroes, out _);
+    }
+
+    private bool CanUseHeroes(IReadOnlyList<CPlayer> heroes, out string message)
+    {
+        message = "파티 복원 중에는 원정을 시작할 수 없습니다.";
+        if (_isRestoring) return false;
+        message = "영웅 목록이 없습니다. 생성·초기화된 전투 영웅 목록을 전달해 주세요.";
+        if (heroes == null) return false;
+        message = "영웅 수는 1~4명이어야 합니다. 전달된 수: " + heroes.Count;
+        if (heroes.Count < 1 || heroes.Count > 4) return false;
         HashSet<CPlayer> seen = new HashSet<CPlayer>();
         for (int i = 0; i < heroes.Count; i++)
         {
             CPlayer hero = heroes[i];
-            if (!CanUseHero(hero) || !seen.Add(hero)) return false;
+            string prefix = (i + 1) + "번째 영웅: ";
+            message = prefix + "오브젝트 참조가 없습니다.";
+            if (hero == null) return false;
+            message = prefix + "영웅 데이터 연결이 없습니다.";
+            if (hero.HeroData == null) return false;
+            message = prefix + "최대 체력이 0 이하입니다.";
+            if (hero.HeroData.MaxHealth <= 0) return false;
+            message = prefix + "토큰 관리자가 초기화되지 않았습니다. 프리팹 에셋 대신 초기화된 영웅 인스턴스를 전달해 주세요.";
+            if (hero.TokenManager == null) return false;
+            message = prefix + "연출이 진행 중입니다. 연출 종료 후 다시 시도해 주세요.";
+            if (hero.IsPresentationBusy) return false;
+            message = prefix + "행동 요청 또는 실행 중입니다. 행동 종료 후 다시 시도해 주세요.";
+            if (hero.ActionState == EEntityActionState.Requested || hero.ActionState == EEntityActionState.Executing) return false;
+            message = prefix + "같은 영웅 오브젝트가 목록에 중복되어 있습니다.";
+            if (!seen.Add(hero)) return false;
         }
+        message = string.Empty;
         return true;
     }
 
