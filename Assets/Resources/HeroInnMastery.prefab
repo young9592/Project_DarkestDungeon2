@@ -43,6 +43,7 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   _masteryCatalog: {fileID: 11400000, guid: 291a46d1be474dc99c96191d197eef76, type: 2}
   _startingHealthPercent: 100
+  _defaultParty: {fileID: 11400000, guid: baff11290b25bde4998c91689225c4f6, type: 2}
   _startingStress: 0
 --- !u!114 &11400001
 MonoBehaviour:

@@ -60,6 +60,34 @@ public class CHeroMasteryService
         return true;
     }
 
+    internal bool CanEquipFieldSkills(string heroId, IReadOnlyList<string> skillIds)
+    {
+        if (_catalog == null || skillIds == null || skillIds.Count < 1 || skillIds.Count > 5) return false;
+        HashSet<string> seen = new HashSet<string>();
+        for (int i = 0; i < skillIds.Count; i++)
+        {
+            CHeroMasterySkill entry = _catalog.Find(skillIds[i]);
+            if (entry == null || !entry.IsValid() || entry.Hero.Id != heroId || !seen.Add(entry.Id)) return false;
+        }
+        return true;
+    }
+
+    internal bool TryCaptureFieldSkillIds(string heroId, IReadOnlyList<CSkillDataSO> skills, out string[] ids)
+    {
+        ids = null;
+        if (_catalog == null || skills == null || skills.Count < 1 || skills.Count > 5) return false;
+        string[] captured = new string[skills.Count];
+        for (int i = 0; i < skills.Count; i++)
+        {
+            CHeroMasterySkill entry = _catalog.Find(heroId, skills[i]);
+            if (entry == null) return false;
+            captured[i] = entry.Id;
+        }
+        if (!CanEquipFieldSkills(heroId, captured)) return false;
+        ids = captured;
+        return true;
+    }
+
     public bool CanApplyCheckpoint(CPlayer hero, CHeroMasterySaveData data, string[] skillIds = null)
     {
         CHeroSkillLoadoutSO loadout = CreateCheckpointLoadout(hero, data, skillIds);
