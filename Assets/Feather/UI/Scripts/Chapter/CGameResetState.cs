@@ -16,15 +16,7 @@ public class CGameResetState : MonoBehaviour
             _expeditionState = gameObject.AddComponent<CHeroExpeditionState>();
         }
 
-        List<CPlayer> heros = new List<CPlayer>();
-        
-        for (int i = 0; i < _expeditionState.DefaultParty.Members.Count; i++)
-        {
-            CPlayer hero = _expeditionState.DefaultParty.Members[i].Prefab;
-            heros.Add(hero);
-        }
-
-        bool _checkHero = _expeditionState.TryStartExpedition(heros, 5);
+        bool _checkHero = _expeditionState.TryStartExpeditionFromParty(_expeditionState.DefaultParty, 5);
         bool _checkBaricade = CBaricadeEncounter.ResetDestroyBaricade();
 
         if (_checkHero && _checkBaricade)

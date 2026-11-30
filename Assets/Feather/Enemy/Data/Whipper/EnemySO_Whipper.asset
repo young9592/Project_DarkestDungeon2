@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: EnemySO_Whipper
   m_EditorClassIdentifier: 
   _id: enemy_whipper
-  _name: Whipper
-  _enemyCategory: 3
+  _name: "\uCC44\uCC0D\uAFBC"
   _maxHealth: 16
   _speed: 2
   _resistance:
@@ -32,6 +31,8 @@ MonoBehaviour:
   _portraitTurnOrder: {fileID: 21300000, guid: 97f9c98dfb3806948a944b620c0e639c, type: 3}
   _portraitInfo: {fileID: 21300000, guid: ee87357c374a65f48bcd0a69d2dce6af, type: 3}
   _skillSlotBackground: {fileID: 0}
+  _enemyCategory: 3
+  _enemyTypeDisplayName: "\uAD11\uC2E0\uB3C4"
   _formationSize: 1
   _deathDoorCount: 0
   _leavesCorpse: 1

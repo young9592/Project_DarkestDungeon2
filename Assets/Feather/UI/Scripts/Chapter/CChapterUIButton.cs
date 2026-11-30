@@ -50,4 +50,9 @@ public class CChapterUIButton : MonoBehaviour
         CSceneFlowManager.Instance.LoadScene(ESceneId.Valley);
     }
 
+    public void GameExit()
+    {
+        Application.Quit();
+    }
+
 }

@@ -7829,7 +7829,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1933162262}
-  - {fileID: 1351974993}
   m_Father: {fileID: 1297354845}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -11782,9 +11781,10 @@ MonoBehaviour:
   _denialRangeEffect: {fileID: 1238247137853638447, guid: db479608a0dbac4438ce02efeae975df, type: 3}
   _denialHealEffect: {fileID: 7088129349301195982, guid: f84cdc90b22d5454bb6cd5c44b097e81, type: 3}
   _denialStressEffect: {fileID: 2612921437416958284, guid: 587bb6889fa6e7540ad1cbca0e2319b5, type: 3}
-  _overwhelmingAnguishHitEffect: {fileID: 0}
-  _overwhelmingAnguishBackEffect: {fileID: 0}
+  _overwhelmingAnguishHitEffect: {fileID: 1349027231040677804, guid: c99ebf5dc107f694dbd7cf9e1caf4855, type: 3}
+  _overwhelmingAnguishBackEffect: {fileID: 7698618515079694755, guid: e997d5a85020340479116218727e701b, type: 3}
   _paralyzingFearEffect: {fileID: 4268810999740439381, guid: 132c752b7c2d5dd458b90de07c8133e9, type: 3}
+  _cripplingDoubtEffect: {fileID: 6041433991634258668, guid: 2acdf02863aedb247afb1503caa9e8b4, type: 3}
 --- !u!1 &1304939398
 GameObject:
   m_ObjectHideFlags: 0
@@ -12330,56 +12330,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1332195577}
   m_CullTransparentMesh: 1
---- !u!1 &1351974992
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1351974993}
-  - component: {fileID: 1351974994}
-  m_Layer: 5
-  m_Name: CripplingDoubtEffect
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1351974993
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1351974992}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 852619503}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1351974994
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1351974992}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fcf4fb53bd8254843898fc88a07602c6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _effectList: []
-  _destroyTime: 2
 --- !u!1 &1369228339
 GameObject:
   m_ObjectHideFlags: 0

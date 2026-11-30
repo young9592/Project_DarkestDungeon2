@@ -42,6 +42,7 @@ public class CSceneFlowManager : MonoBehaviour
     private string _encounterObjectId = null;
     private ESceneId _addtiveSceneId = ESceneId.Combat_Valley;
 
+    private Dictionary<string, IReadOnlyList<CSkillDataSO>> _equipSkill;
     #endregion
 
     #region Property
@@ -50,6 +51,8 @@ public class CSceneFlowManager : MonoBehaviour
     public ESceneId ReturnFieldSceneId => _returnFieldSceneId;
     public CEnemyGroupSO EncounterEnemyGroup => _encounterEnemyGroup;
     public string EncounterObjectID => _encounterObjectId;
+
+    public Dictionary<string, IReadOnlyList<CSkillDataSO>> EquipSkills => _equipSkill;
 
     #endregion
 
@@ -368,5 +371,8 @@ public class CSceneFlowManager : MonoBehaviour
         _returnStageCoach.SetActive(true);
     }
 
-
+    public void SaveSkillData(Dictionary<string, IReadOnlyList<CSkillDataSO>> skills)
+    {
+        _equipSkill = skills;
+    }
 }

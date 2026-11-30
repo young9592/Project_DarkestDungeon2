@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(Graphic))]
-public class CUIFlip : BaseMeshEffect
+public class CFlip : BaseMeshEffect
 {
     public bool flipX = false;
     public bool flipY = false;
@@ -31,11 +31,5 @@ public class CUIFlip : BaseMeshEffect
             vertex.uv0 = uv;
             vh.SetUIVertex(vertex, i);
         }
-    }
-
-    protected override void OnValidate()
-    {
-        base.OnValidate();
-        if (graphic != null) graphic.SetVerticesDirty();
     }
 }

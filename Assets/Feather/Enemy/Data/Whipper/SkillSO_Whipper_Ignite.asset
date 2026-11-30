@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0b477d65fd85814282aa653d72e352f, type: 3}
   m_Name: SkillSO_Whipper_Ignite
   m_EditorClassIdentifier: 
-  _skillName: Ignite!
+  _skillName: "\uBD88\uD0C0\uB77C!"
   _skillIcon: {fileID: 0}
-  _useableRank: 15
-  _targetableRank: 15
+  _useableRank: -1
+  _targetableRank: -1
   _isGroupTarget: 0
   _cooldown: 0
   _effectList: []

@@ -67,6 +67,7 @@ public class CHeroSkillLoadout : MonoBehaviour
     {
         if (buttons == null)
         {
+            CPrint.Log("버튼이 없습니다. 체크 필요");
             return;
         }
 
@@ -87,6 +88,7 @@ public class CHeroSkillLoadout : MonoBehaviour
     {
         if (buttons == null)
         {
+            CPrint.Log("버튼이 없습니다. 체크 필요");
             return;
         }
         for (int i = 0; i < buttons.Count; i++)

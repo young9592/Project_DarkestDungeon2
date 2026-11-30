@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0b477d65fd85814282aa653d72e352f, type: 3}
   m_Name: SkillSO_Whipper_FieryHaze
   m_EditorClassIdentifier: 
-  _skillName: Fiery Haze
+  _skillName: "\uC774\uAE00\uAC70\uB9AC\uB294 \uC544\uC9C0\uB791\uC774"
   _skillIcon: {fileID: 0}
   _useableRank: 12
-  _targetableRank: 15
+  _targetableRank: -1
   _isGroupTarget: 0
   _cooldown: 0
   _effectList:

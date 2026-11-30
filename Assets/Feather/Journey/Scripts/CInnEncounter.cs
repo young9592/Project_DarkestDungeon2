@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class CInnEncounter : MonoBehaviour
@@ -10,6 +11,8 @@ public class CInnEncounter : MonoBehaviour
     [SerializeField] private ESceneId _desireSceneId = ESceneId.Inn;
     #endregion
 
+    private bool _once = false;
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.transform.root.name == _targetName)
@@ -21,6 +24,31 @@ public class CInnEncounter : MonoBehaviour
 
             CStageCoachHandler.Instance.CrashBaricade();
 
+
+            if (_once)
+            {
+                return;
+            }
+
+            _once = true;
+
+            Dictionary<string, IReadOnlyList<CSkillDataSO>> equipSkill = new Dictionary<string, IReadOnlyList<CSkillDataSO>>();
+
+            CHeroFieldLoadout.Instance.Cancel();
+            CHeroFieldLoadout.Instance.TryOpen();
+
+            for (int i = 0; i < CHeroFieldLoadout.Instance.HeroCount; i++)
+            {
+                string id = CHeroFieldLoadout.Instance.GetHeroData(i).Id;
+                IReadOnlyList<CSkillDataSO> skills = CHeroFieldLoadout.Instance.GetEquippedSkills(i);
+
+                CPrint.Log(id);
+                CPrint.Log(skills.Count.ToString());
+                equipSkill.Add(id, skills);
+            }
+
+            CPrint.Log($"Save {equipSkill.Count} Data");
+            CSceneFlowManager.Instance.SaveSkillData(equipSkill);
         }
     }
 }

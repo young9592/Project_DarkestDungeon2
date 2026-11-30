@@ -164,6 +164,7 @@ public class CSkillEffectDrawManager : MonoBehaviour
     #region ShareSkill
     [Header("Share Skill")]
     [SerializeField] private GameObject _paralyzingFearEffect;
+    [SerializeField] private GameObject _cripplingDoubtEffect;
     #endregion
 
 
@@ -214,11 +215,14 @@ public class CSkillEffectDrawManager : MonoBehaviour
             DrawTargetEffect(draws, _denialStressEffect, ESelectRoot.Back, actor, ERendererPositionOption.CenterDown);
             SetRiposteSetting(isRiposte, draws);
         }
-
-        if (skillName == "몸 가눌 수 없는 공포")
+        else if (skillName == "몸 가눌 수 없는 공포")
         {
-            DrawTargetEffect(draws, _paralyzingFearEffect, ESelectRoot.Back, actor, new Vector2(-0.2f, 1.2f));
+            DrawTargetEffect(draws, _paralyzingFearEffect, ESelectRoot.Back, actor, new Vector2(-0.2f, -1.2f));
             SetRiposteSetting(isRiposte, draws);
+        }
+        else if (skillName == "주체할 수 없는 후회")
+        {
+            DrawTargetEffect(draws, _cripplingDoubtEffect, ESelectRoot.Back, actor, new Vector2(-0.4f, -1.4f));
         }
     }
     private void DenialHealthEffect(List<GameObject> draws, string skillName, Transform actor, List<Transform> entitiesTr, bool isRiposte)
@@ -233,11 +237,14 @@ public class CSkillEffectDrawManager : MonoBehaviour
             DrawTargetEffect(draws, _denialHealEffect, ESelectRoot.Front, actor, ERendererPositionOption.CenterDown);
             SetRiposteSetting(isRiposte, draws);
         }
-
-        if (skillName == "몸 가눌 수 없는 공포")
+        else if (skillName == "몸 가눌 수 없는 공포")
         {
             DrawTargetEffect(draws, _paralyzingFearEffect, ESelectRoot.Back, actor, new Vector2(-1f, -0.4f));
             SetRiposteSetting(isRiposte, draws);
+        }
+        else if (skillName == "주체할 수 없는 후회")
+        {
+            DrawTargetEffect(draws, _cripplingDoubtEffect, ESelectRoot.Back, actor, new Vector2(-1.2f, -0.3f));
         }
     }
     private void DenialRangedEffect(List<GameObject> draws, string skillName, Transform actor, List<Transform> entitiesTr, bool isRiposte)
@@ -252,11 +259,14 @@ public class CSkillEffectDrawManager : MonoBehaviour
             DrawTargetEffect(draws, _denialRangeEffect, ESelectRoot.Front, actor, ERendererPositionOption.CenterDown);
             SetRiposteSetting(isRiposte, draws);
         }
-
-        if (skillName == "몸 가눌 수 없는 공포")
+        else if (skillName == "몸 가눌 수 없는 공포")
         {
             DrawTargetEffect(draws, _paralyzingFearEffect, ESelectRoot.Back, actor, new Vector2(-0.4f, -1.2f));
             SetRiposteSetting(isRiposte, draws);
+        }
+        else if (skillName == "주체할 수 없는 후회")
+        {
+            DrawTargetEffect(draws, _cripplingDoubtEffect, ESelectRoot.Back, actor, new Vector2(-0.6f, -1.2f));
         }
     }
     private void DenialMeleeEffect(List<GameObject> draws, string skillName, Transform actor, List<Transform> entitiesTr, bool isRiposte)
@@ -271,13 +281,14 @@ public class CSkillEffectDrawManager : MonoBehaviour
             DrawTargetEffect(draws, _denialMeleeEffect, ESelectRoot.Front, actor, ERendererPositionOption.CenterDown);
             SetRiposteSetting(isRiposte, draws);
         }
-
-
-
-        if (skillName == "몸 가눌 수 없는 공포")
+        else if (skillName == "몸 가눌 수 없는 공포")
         {
             DrawTargetEffect(draws, _paralyzingFearEffect, ESelectRoot.Back, actor, new Vector2(-0.8f, -0.3f));
             SetRiposteSetting(isRiposte, draws);
+        }
+        else if (skillName == "주체할 수 없는 후회")
+        {
+            DrawTargetEffect(draws, _cripplingDoubtEffect, ESelectRoot.Back, actor, new Vector2(-1f, -0.3f));
         }
     }
 
