@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: EnemySO_Denial_melee
   m_EditorClassIdentifier: 
   _id: enemy_denial_melee
-  _name: Latch of Regret
+  _name: "\uBD80\uC815\uC758 \uC871\uC1C4"
   _maxHealth: 55
   _speed: 3
   _resistance:
@@ -31,6 +31,8 @@ MonoBehaviour:
   _portraitTurnOrder: {fileID: 21300000, guid: f154234680b506c40a1da1acddc1b2eb, type: 3}
   _portraitInfo: {fileID: 21300000, guid: fd966bb8bf6a434418d23ea215a1e843, type: 3}
   _skillSlotBackground: {fileID: 0}
+  _enemyCategory: 4
+  _enemyTypeDisplayName: "\uC6B0\uC8FC\uC801"
   _formationSize: 1
   _deathDoorCount: 0
   _leavesCorpse: 0
@@ -40,6 +42,7 @@ MonoBehaviour:
   _corpseWidth: 0.014
   _skillRules: []
   _targetSelection: 0
+  _comboPrioritySkill: {fileID: 0}
   _startingToken: 0
   _startingTokenCount: 0
   _extraStartingTokenChance: 0

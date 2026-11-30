@@ -59,8 +59,10 @@ public class CBaricadeEncounter : MonoBehaviour
         _destroyId.Add(id);
     }
 
-    public static void ResetDestroyBaricade()
+    public static bool ResetDestroyBaricade()
     {
         _destroyId.Clear();
+
+        return _destroyId.Count == 0;
     }
 }

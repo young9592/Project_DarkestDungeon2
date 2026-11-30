@@ -85,6 +85,12 @@ public class CHeroTargetView : MonoBehaviour
 
     private void OnGUI()
     {
+        // 2026-11-29_디버그 옵션 제외
+        if (true)
+        {
+            return;
+        }
+
         if (!CTempLeeTestUI.CanShow(this)) return;
 
         if (!_isHighlighted || _camera == null || _entity == null || !_entity.isActiveAndEnabled) return;

@@ -96,12 +96,78 @@ public class CSkillEffectDrawManager : MonoBehaviour
     #endregion
     // 도굴꾼
     #region GraveRobber
+    [Header("PickToTheFace")]
+    [SerializeField] private GameObject _frontPickAxe;
+
+    [Header("ThrownDagger")]
+    [SerializeField] private GameObject _frontDagger;
+    [SerializeField] private GameObject _backDagger;
+    [SerializeField] private GameObject _daggerHitEffect;
+
+    [Header("Absinthe")]
+    [SerializeField] private GameObject _frontAbsinthe;
+    [SerializeField] private GameObject _backAbsinthe;
+
+    [Header("FlashingDaggers")]
+    [SerializeField] private GameObject _frontFlashingDagger;
+    [SerializeField] private GameObject _backFlashingDagger;
+
+    [Header("PoisonDart")]
+    [SerializeField] private GameObject _backPoisonDart;
+    [SerializeField] private GameObject _poisonDartEffect;
 
     #endregion
     // 역병의사
     #region PlagueDoctor
+    [Header("BattlefieldMedicine")]
+    [SerializeField] private GameObject _backBattlefieldMedicine;
+    [Header("NoxiousBlast")]
+    [SerializeField] private GameObject _hitNoxiousBlast;
+    [Header("BlindingGas")]
+    [SerializeField] private GameObject _hitBlindingGas;
+    [Header("Incision")]
+    [SerializeField] private GameObject _frontIncision;
+    [Header("Ounce of Prevention")]
+    [SerializeField] private GameObject _handPrevention;
+    [SerializeField] private GameObject _backPrevention;
+    #endregion
+
+    #region Melee
+    // 근접 자물쇠
+    [Header("Denial Melee")]
+    [SerializeField] private GameObject _denialMeleeEffect;
+    #endregion
+
+    #region Range
+    // 원거리 자물쇠
+    [Header("Denial Range")]
+    [SerializeField] private GameObject _denialRangeEffect;
 
     #endregion
+
+    #region Heal
+    // 치유 자물쇠
+    [Header("Denial Heal")]
+    [SerializeField] private GameObject _denialHealEffect;
+
+    #endregion
+
+    #region Stress
+    // 스트레스 자물쇠
+    [Header("Denial Stress")]
+    [SerializeField] private GameObject _denialStressEffect;
+
+    [SerializeField] private GameObject _overwhelmingAnguishHitEffect;
+    [SerializeField] private GameObject _overwhelmingAnguishBackEffect;
+    #endregion
+
+    #region ShareSkill
+    [Header("Share Skill")]
+    [SerializeField] private GameObject _paralyzingFearEffect;
+    [SerializeField] private GameObject _cripplingDoubtEffect;
+    #endregion
+
+
 
     // 잃은 영혼
 
@@ -109,13 +175,7 @@ public class CSkillEffectDrawManager : MonoBehaviour
 
     // 광신도들
 
-    // 근접 자물쇠
 
-    // 원거리 자물쇠
-
-    // 치유 자물쇠
-
-    // 스트레스 자물쇠
 
 
     #endregion
@@ -128,21 +188,191 @@ public class CSkillEffectDrawManager : MonoBehaviour
     {
         List<GameObject> draws = new List<GameObject>();
 
+        // Hero
         HighWayManEffect(draws, skillName, actor, entitiesTr, isRiposte);
         ManAtArmsEffect(draws, skillName, actor, entitiesTr, isRiposte);
         GraveRobberEffect(draws, skillName, actor, entitiesTr, isRiposte);
         PlagueDoctorEffect(draws, skillName, actor, entitiesTr, isRiposte);
 
         // Monster
+        DenialMeleeEffect(draws, skillName, actor, entitiesTr, isRiposte);
+        DenialRangedEffect(draws, skillName, actor, entitiesTr, isRiposte);
+        DenialHealthEffect(draws, skillName, actor, entitiesTr, isRiposte);
+        DenialStressEffect(draws, skillName, actor, entitiesTr, isRiposte);
 
         _draws.AddRange(draws);
     }
+    // Enemy Effect
+    private void DenialStressEffect(List<GameObject> draws, string skillName, Transform actor, List<Transform> entitiesTr, bool isRiposte)
+    {
+        if (actor.gameObject.GetComponent<CEntity>().EntityData.Id != "enemy_denial_stress")
+        {
+            return;
+        }
 
+        if (skillName == "이성 부정")
+        {
+            DrawTargetEffect(draws, _denialStressEffect, ESelectRoot.Back, actor, ERendererPositionOption.CenterDown);
+            SetRiposteSetting(isRiposte, draws);
+        }
+        else if (skillName == "몸 가눌 수 없는 공포")
+        {
+            DrawTargetEffect(draws, _paralyzingFearEffect, ESelectRoot.Back, actor, new Vector2(-0.2f, -1.2f));
+            SetRiposteSetting(isRiposte, draws);
+        }
+        else if (skillName == "주체할 수 없는 후회")
+        {
+            DrawTargetEffect(draws, _cripplingDoubtEffect, ESelectRoot.Back, actor, new Vector2(-0.4f, -1.4f));
+        }
+    }
+    private void DenialHealthEffect(List<GameObject> draws, string skillName, Transform actor, List<Transform> entitiesTr, bool isRiposte)
+    {
+        if (actor.gameObject.GetComponent<CEntity>().EntityData.Id != "enemy_denial_health")
+        {
+            return;
+        }
+
+        if (skillName == "기백 부정")
+        {
+            DrawTargetEffect(draws, _denialHealEffect, ESelectRoot.Front, actor, ERendererPositionOption.CenterDown);
+            SetRiposteSetting(isRiposte, draws);
+        }
+        else if (skillName == "몸 가눌 수 없는 공포")
+        {
+            DrawTargetEffect(draws, _paralyzingFearEffect, ESelectRoot.Back, actor, new Vector2(-1f, -0.4f));
+            SetRiposteSetting(isRiposte, draws);
+        }
+        else if (skillName == "주체할 수 없는 후회")
+        {
+            DrawTargetEffect(draws, _cripplingDoubtEffect, ESelectRoot.Back, actor, new Vector2(-1.2f, -0.3f));
+        }
+    }
+    private void DenialRangedEffect(List<GameObject> draws, string skillName, Transform actor, List<Transform> entitiesTr, bool isRiposte)
+    {
+        if (actor.gameObject.GetComponent<CEntity>().EntityData.Id != "enemy_denial_ranged")
+        {
+            return;
+        }
+
+        if (skillName == "겨냥 부정")
+        {
+            DrawTargetEffect(draws, _denialRangeEffect, ESelectRoot.Front, actor, ERendererPositionOption.CenterDown);
+            SetRiposteSetting(isRiposte, draws);
+        }
+        else if (skillName == "몸 가눌 수 없는 공포")
+        {
+            DrawTargetEffect(draws, _paralyzingFearEffect, ESelectRoot.Back, actor, new Vector2(-0.4f, -1.2f));
+            SetRiposteSetting(isRiposte, draws);
+        }
+        else if (skillName == "주체할 수 없는 후회")
+        {
+            DrawTargetEffect(draws, _cripplingDoubtEffect, ESelectRoot.Back, actor, new Vector2(-0.6f, -1.2f));
+        }
+    }
+    private void DenialMeleeEffect(List<GameObject> draws, string skillName, Transform actor, List<Transform> entitiesTr, bool isRiposte)
+    {
+        if (actor.gameObject.GetComponent<CEntity>().EntityData.Id != "enemy_denial_melee")
+        {
+            return;
+        }
+
+        if (skillName == "무기 부정")
+        {
+            DrawTargetEffect(draws, _denialMeleeEffect, ESelectRoot.Front, actor, ERendererPositionOption.CenterDown);
+            SetRiposteSetting(isRiposte, draws);
+        }
+        else if (skillName == "몸 가눌 수 없는 공포")
+        {
+            DrawTargetEffect(draws, _paralyzingFearEffect, ESelectRoot.Back, actor, new Vector2(-0.8f, -0.3f));
+            SetRiposteSetting(isRiposte, draws);
+        }
+        else if (skillName == "주체할 수 없는 후회")
+        {
+            DrawTargetEffect(draws, _cripplingDoubtEffect, ESelectRoot.Back, actor, new Vector2(-1f, -0.3f));
+        }
+    }
+
+
+
+    // Hero Effect
     private void PlagueDoctorEffect(List<GameObject> draws, string skillName, Transform actor, List<Transform> entitiesTr, bool isRiposte)
     {
         if (actor.gameObject.GetComponent<CEntity>().EntityData.Id != "hero_plague_doctor")
         {
             return;
+        }
+
+        if (skillName == "야전 의술")
+        {
+            DrawTargetEffect(draws, _handPrevention, ESelectRoot.Back, actor, ERendererPositionOption.CenterUp);
+
+            Transform target;
+
+            // 발동자가 타겟보다 뒷 랭크게 있다.
+            if (actor == entitiesTr[0] && entitiesTr.Count != 1)
+            {
+                target = entitiesTr[1];
+            }
+            else
+            {
+                target = entitiesTr[0];
+            }
+
+            DrawTargetEffect(draws, _backBattlefieldMedicine, ESelectRoot.Back, target, ERendererPositionOption.Center);
+
+
+        }
+        else if (skillName == "실명 기체")
+        {
+            GameObject front = Instantiate(_hitBlindingGas, _frontEffect.transform);
+            draws.Add(front);
+
+            SetRiposteSetting(isRiposte, draws);
+        }
+        else if (skillName == "사인")
+        {
+
+        }
+        else if (skillName == "혼란 기체 폭발")
+        {
+
+        }
+        else if (skillName == "강화 작용제")
+        {
+
+        }
+        else if (skillName == "절개")
+        {
+            GameObject front = Instantiate(_frontIncision, _frontEffect.transform);
+            DrawBloodEffect(draws, entitiesTr[1], false);
+            draws.Add(front);
+
+            SetRiposteSetting(isRiposte, draws);
+
+        }
+        else if (skillName == "도를 넘은 과학")
+        {
+
+        }
+        else if (skillName == "마그네슘 포화")
+        {
+
+        }
+        else if (skillName == "유독기체 폭발")
+        {
+            DrawTargetEffect(draws, _hitNoxiousBlast, ESelectRoot.Front, entitiesTr[1], ERendererPositionOption.CenterDown);
+            DrawBloodEffect(draws, entitiesTr[1], false);
+
+            SetRiposteSetting(isRiposte, draws);
+        }
+        else if (skillName == "예방 조치")
+        {
+            DrawTargetEffect(draws, _handPrevention, ESelectRoot.Back, actor, ERendererPositionOption.CenterUp);
+            DrawTargetEffect(draws, _backPrevention, ESelectRoot.Back, actor, ERendererPositionOption.Center);
+        }
+        else if (skillName == "역병 수류탄")
+        {
+
         }
     }
     private void GraveRobberEffect(List<GameObject> draws, string skillName, Transform actor, List<Transform> entitiesTr, bool isRiposte)
@@ -150,6 +380,84 @@ public class CSkillEffectDrawManager : MonoBehaviour
         if (actor.gameObject.GetComponent<CEntity>().EntityData.Id != "hero_grave_robber")
         {
             return;
+        }
+
+        if (skillName == "압생트")
+        {
+            DrawTargetEffect(draws, _frontAbsinthe, ESelectRoot.Front, actor, ERendererPositionOption.Center);
+            DrawTargetEffect(draws, _backAbsinthe, ESelectRoot.Back, actor, ERendererPositionOption.Center);
+
+        }
+        else if (skillName == "밤의 망자")
+        {
+
+        }
+        else if (skillName == "번뜩이는 비도")
+        {
+            for (int i = 1; i < entitiesTr.Count; i++)
+            {
+                DrawBloodEffect(draws, entitiesTr[i], false);
+                DrawTargetEffect(draws, _daggerHitEffect, ESelectRoot.Front, entitiesTr[i], ERendererPositionOption.CenterUp);
+                DrawTargetEffect(draws, _daggerHitEffect, ESelectRoot.Front, entitiesTr[i], ERendererPositionOption.Center);
+            }
+
+            DrawTargetEffect(draws, _frontFlashingDagger, ESelectRoot.Front, actor, ERendererPositionOption.Center);
+            DrawTargetEffect(draws, _backFlashingDagger, ESelectRoot.Back, actor, ERendererPositionOption.Center);
+
+            SetRiposteSetting(isRiposte, draws);
+        }
+        else if (skillName == "어둠 속의 번뜩임")
+        {
+
+        }
+        else if (skillName == "돌진")
+        {
+
+        }
+        else if (skillName == "곡괭이 찍기")
+        {
+            GameObject front = Instantiate(_frontPickAxe, _frontEffect.transform);
+            DrawBloodEffect(draws, entitiesTr[1], false);
+            draws.Add(front);
+
+            SetRiposteSetting(isRiposte, draws);
+        }
+        else if (skillName == "발놀림")
+        {
+
+        }
+        else if (skillName == "맹독 다트")
+        {
+            GameObject front = Instantiate(_backPoisonDart, _backEffect.transform);
+
+            DrawTargetEffect(draws, _poisonDartEffect, ESelectRoot.Front, entitiesTr[1], ERendererPositionOption.CenterUp);
+            DrawTargetEffect(draws, _poisonDartEffect, ESelectRoot.Front, entitiesTr[1], ERendererPositionOption.Center);
+            DrawTargetEffect(draws, _poisonDartEffect, ESelectRoot.Front, entitiesTr[1], ERendererPositionOption.CenterDown);
+            DrawBloodEffect(draws, entitiesTr[1], false);
+
+            draws.Add(front);
+
+            SetRiposteSetting(isRiposte, draws);
+        }
+        else if (skillName == "조롱")
+        {
+
+        }
+        else if (skillName == "그림자 은신")
+        {
+
+        }
+        else if (skillName == "단검 투척")
+        {
+            GameObject front = Instantiate(_frontDagger, _frontEffect.transform);
+            GameObject back = Instantiate(_backDagger, _backEffect.transform);
+            DrawBloodEffect(draws, entitiesTr[1], false);
+            DrawTargetEffect(draws, _daggerHitEffect, ESelectRoot.Front, entitiesTr[1], ERendererPositionOption.CenterUp);
+
+            draws.Add(front);
+            draws.Add(back);
+
+            SetRiposteSetting(isRiposte, draws);
         }
     }
     private void ManAtArmsEffect(List<GameObject> draws, string skillName, Transform actor, List<Transform> entitiesTr, bool isRiposte)
@@ -161,9 +469,7 @@ public class CSkillEffectDrawManager : MonoBehaviour
 
         if (skillName == "분쇄")
         {
-            GameObject front = Instantiate(_frontCrash, _frontEffect.transform);
-
-            draws.Add(front);
+            DrawTargetEffect(draws, _frontCrash, ESelectRoot.Front, actor, ERendererPositionOption.Center);
             DrawBloodEffect(draws, entitiesTr[1], false);
 
             SetRiposteSetting(isRiposte, draws);
@@ -226,11 +532,10 @@ public class CSkillEffectDrawManager : MonoBehaviour
 
 
     }
-
     private void HighWayManEffect(List<GameObject> draws, string skillName, Transform actor, List<Transform> entitiesTr, bool isRiposte)
     {
         if (actor.gameObject.GetComponent<CEntity>().EntityData.Id != "hero_highwayman")
-        {   
+        {
             return;
         }
 
@@ -260,10 +565,8 @@ public class CSkillEffectDrawManager : MonoBehaviour
         }
         else if (skillName == "야비한 칼질")
         {
-            GameObject front = Instantiate(_frontSlice, _frontEffect.transform);
+            DrawTargetEffect(draws, _frontSlice, ESelectRoot.Front, actor.gameObject.transform, ERendererPositionOption.Center);
             DrawBloodEffect(draws, entitiesTr[1], false);
-
-            draws.Add(front);
 
             SetRiposteSetting(isRiposte, draws);
         }
@@ -357,14 +660,15 @@ public class CSkillEffectDrawManager : MonoBehaviour
 
         if (skillName == "노상강도")
         {
-            GameObject front = Instantiate(_frontSlice, _frontEffect.transform);
+            DrawTargetEffect(draws, _frontSlice, ESelectRoot.Front, riposteEntity.gameObject.transform, ERendererPositionOption.Center);
             DrawBloodEffect(draws, actor.gameObject.transform, false);
-
-            draws.Add(front);
+            SetRiposteSetting(true, draws);
         }
         else if (skillName == "중보병")
         {
-
+            DrawTargetEffect(draws, _frontCrash, ESelectRoot.Front, riposteEntity.gameObject.transform, ERendererPositionOption.Center);
+            DrawBloodEffect(draws, actor.gameObject.transform, false);
+            SetRiposteSetting(true, draws);
         }
         else if (skillName == "적 반격01")
         {
@@ -375,12 +679,12 @@ public class CSkillEffectDrawManager : MonoBehaviour
     }
 
     // 피격 이펙트 처리
-    private void DrawBloodEffect(List<GameObject> draws, Transform tr, bool _moveLeft)
+    private void DrawBloodEffect(List<GameObject> draws, Transform targetEntityTr, bool _moveLeft)
     {
         GameObject hitEnemy = Instantiate(_hitPrefab, _backEffect.transform);
 
-        SkinnedMeshRenderer renderer = tr.GetComponentInChildren<SkinnedMeshRenderer>();
-        Vector3 vec = renderer != null ? renderer.bounds.center : tr.position;
+        SkinnedMeshRenderer renderer = targetEntityTr.GetComponentInChildren<SkinnedMeshRenderer>();
+        Vector3 vec = renderer != null ? renderer.bounds.center : targetEntityTr.position;
         Vector3 screenPos = _highlightCamera.WorldToScreenPoint(vec);
         RectTransformUtility.ScreenPointToLocalPointInRectangle(_backCanvas.GetComponent<RectTransform>(), screenPos, _backCanvas.worldCamera, out Vector2 uiLocalPos);
         hitEnemy.GetComponent<RectTransform>().anchoredPosition = uiLocalPos;
@@ -395,13 +699,29 @@ public class CSkillEffectDrawManager : MonoBehaviour
     }
 
     // 타겟 이펙트 처리
-    private void DrawTargetEffect(List<GameObject> draws, GameObject prefab, ESelectRoot root, Transform tr, ERendererPositionOption positionOption)
+    private void DrawTargetEffect(List<GameObject> draws, GameObject prefab, ESelectRoot drawRoot, Transform targetEntityTr, ERendererPositionOption positionOption)
     {
-        GameObject hitEnemy = Instantiate(prefab, SelectRoot(root));
+        GameObject hitEnemy = Instantiate(prefab, SelectRoot(drawRoot));
 
-        SkinnedMeshRenderer renderer = tr.GetComponentInChildren<SkinnedMeshRenderer>();
+        SkinnedMeshRenderer renderer = targetEntityTr.GetComponentInChildren<SkinnedMeshRenderer>();
 
-        Vector3 vec = renderer != null ? renderer.bounds.center + RendererPosition(renderer, positionOption) : tr.position;
+        Vector3 vec = renderer != null ? renderer.bounds.center + RendererPosition(renderer, positionOption) : targetEntityTr.position;
+        Vector3 screenPos = _highlightCamera.WorldToScreenPoint(vec);
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(_backCanvas.GetComponent<RectTransform>(), screenPos, _backCanvas.worldCamera, out Vector2 uiLocalPos);
+        hitEnemy.GetComponent<RectTransform>().anchoredPosition = uiLocalPos;
+
+        draws.Add(hitEnemy);
+    }
+
+    // 타겟 이펙트 처리, 같은 스킬 위치 커스텀
+    private void DrawTargetEffect(List<GameObject> draws, GameObject prefab, ESelectRoot drawRoot, Transform targetEntityTr, Vector2 offsetMultiply)
+    {
+        GameObject hitEnemy = Instantiate(prefab, SelectRoot(drawRoot));
+
+        SkinnedMeshRenderer renderer = targetEntityTr.GetComponentInChildren<SkinnedMeshRenderer>();
+
+        Vector3 targetCustomPosition = renderer.bounds.center + Vector3.right * (renderer.bounds.extents.x * offsetMultiply.x) + Vector3.up * (renderer.bounds.extents.y * offsetMultiply.y);
+        Vector3 vec = renderer != null ? targetCustomPosition : targetEntityTr.position;
         Vector3 screenPos = _highlightCamera.WorldToScreenPoint(vec);
         RectTransformUtility.ScreenPointToLocalPointInRectangle(_backCanvas.GetComponent<RectTransform>(), screenPos, _backCanvas.worldCamera, out Vector2 uiLocalPos);
         hitEnemy.GetComponent<RectTransform>().anchoredPosition = uiLocalPos;

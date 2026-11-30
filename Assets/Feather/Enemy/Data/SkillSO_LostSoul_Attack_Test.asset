@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0b477d65fd85814282aa653d72e352f, type: 3}
   m_Name: SkillSO_LostSoul_Attack_Test
   m_EditorClassIdentifier: 
-  _skillName: LostSoul / Chomp
+  _skillName: "\uC539\uC5B4\uBA39\uAE30"
   _skillIcon: {fileID: 0}
   _useableRank: 3
   _targetableRank: 3
+  _isGroupTarget: 0
   _cooldown: 0
   _effectList:
   - {fileID: 11400000, guid: ed097ae00ba94fe491fcce1b5fb215b4, type: 2}

@@ -235,7 +235,7 @@ public class CCombatDebugMenu : MonoBehaviour
         {
             case EEffectType.Damage:
                 int rand = Random.Range(0, 10);
-                int damage = (int)(Random.Range(1, 5) * (rand >= 6 ? 1.5f : 1f));
+                int damage = (int)(Random.Range(1, 30) * (rand >= 6 ? 1.5f : 1f));
 
                 if (!selectEntity.IsDead)
                 {

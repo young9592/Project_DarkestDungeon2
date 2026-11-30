@@ -19,8 +19,7 @@ public class CSceneFlowManager : MonoBehaviour
 
     [Header("Progress Bar")]
     [SerializeField] private GameObject _progressPanel;
-    [SerializeField] private Image _progressBar;
-    [SerializeField] private TextMeshProUGUI _loadingText;
+    [SerializeField] private GameObject _prograssTorch;
 
     [Header("Transition")]
     [SerializeField] private CSceneTransition _transition;
@@ -43,6 +42,7 @@ public class CSceneFlowManager : MonoBehaviour
     private string _encounterObjectId = null;
     private ESceneId _addtiveSceneId = ESceneId.Combat_Valley;
 
+    private Dictionary<string, IReadOnlyList<CSkillDataSO>> _equipSkill;
     #endregion
 
     #region Property
@@ -51,6 +51,8 @@ public class CSceneFlowManager : MonoBehaviour
     public ESceneId ReturnFieldSceneId => _returnFieldSceneId;
     public CEnemyGroupSO EncounterEnemyGroup => _encounterEnemyGroup;
     public string EncounterObjectID => _encounterObjectId;
+
+    public Dictionary<string, IReadOnlyList<CSkillDataSO>> EquipSkills => _equipSkill;
 
     #endregion
 
@@ -173,29 +175,47 @@ public class CSceneFlowManager : MonoBehaviour
         // 사전작업
         PrevLoadSetting(prevId, id);
 
-        // TODO : 횃불 로딩창 변경필요
-        _loadingText.text = "로딩중...";
         _progressPanel.SetActive(true);
 
+        // Loading
+        float delay = 0.3f;
+        float nextTime = Time.time + delay;
+
+        RectTransform prograssRectTr = _prograssTorch.GetComponent<RectTransform>();
+
+        while (nextTime > Time.time)
+        {
+            float t = Mathf.Clamp01(1f - (nextTime - Time.time) / delay);
+            prograssRectTr.localScale = Vector3.Lerp(Vector3.zero, Vector3.one, t);
+
+            yield return null;
+        }
+
         AsyncOperation op = SceneManager.LoadSceneAsync(sceneName);
-        CombatBackgroundLoad(prevId, out AsyncOperation op2);
+        CombatBackgroundLoad(prevId, id, out AsyncOperation op2);
 
         while (op.progress < 0.9f)
         {
-            _progressBar.fillAmount = op.progress;
             yield return null;
         }
 
         while (op2 != null && op2.progress < 0.9f)
         {
-            _progressBar.fillAmount = op2.progress;
             yield return null;
         }
 
-        // TODO : 횃불 로딩창 변경필요
-        _progressBar.fillAmount = (op2 == null) ? op.progress : op2.progress;
+        // Loading
+        nextTime = Time.time + delay;
+
+        while (nextTime > Time.time)
+        {
+            float t = Mathf.Clamp01(1f - (nextTime - Time.time) / delay);
+            prograssRectTr.localScale = Vector3.Lerp(Vector3.one, Vector3.zero, t);
+
+            yield return null;
+        }
+
         _progressPanel.SetActive(false);
-        _loadingText.text = "";
 
         SyncCursorToCurrentScene();
 
@@ -208,37 +228,40 @@ public class CSceneFlowManager : MonoBehaviour
             yield return new WaitUntil(() => combatManager.BattleReady);
             _fadeCoroutine = StartCoroutine(_transition.CoFadeIn(prevId, id, _loadPanel));
             yield return _fadeCoroutine;
+            _loadPanel.SetActive(false);
+            NextLoadSetting(prevId, id);
         }
         else
         {
+            NextLoadSetting(prevId, id);
             _fadeCoroutine = StartCoroutine(_transition.CoFadeIn(prevId, id, _loadPanel));
             yield return _fadeCoroutine;
+            _loadPanel.SetActive(false);
+
         }
 
-        _loadPanel.SetActive(false);
-        NextLoadSetting(prevId, id);
         _isLoading = false;
     }
 
 
-    private void CombatBackgroundLoad(ESceneId prevId, out AsyncOperation op)
+    private void CombatBackgroundLoad(ESceneId prevId, ESceneId nextId, out AsyncOperation op)
     {
 
-        if (prevId == ESceneId.Valley)
+        if (prevId == ESceneId.Valley && nextId == ESceneId.Battle)
         {
             _catalog.TryGetSceneName(ESceneId.Combat_Valley, out string sceneName);
             op = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
             _addtiveSceneId = ESceneId.Combat_Valley;
             return;
         }
-        else if (prevId == ESceneId.Sprawl && _chapterBoss == CBaricadeEncounter.EChapterBoss.None)
+        else if (prevId == ESceneId.Sprawl && nextId == ESceneId.Battle && _chapterBoss == CBaricadeEncounter.EChapterBoss.None)
         {
             _catalog.TryGetSceneName(ESceneId.Combat_Sprawl, out string sceneName);
             op = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
             _addtiveSceneId = ESceneId.Combat_Sprawl;
             return;
         }
-        else if (prevId == ESceneId.Sprawl && _chapterBoss == CBaricadeEncounter.EChapterBoss.Chapter01)
+        else if (prevId == ESceneId.Sprawl && nextId == ESceneId.Battle && _chapterBoss == CBaricadeEncounter.EChapterBoss.Chapter01)
         {
             // TODO : 가능하면 보스 전투씬도 추가
             _catalog.TryGetSceneName(ESceneId.Combat_Sprawl, out string sceneName);
@@ -280,7 +303,6 @@ public class CSceneFlowManager : MonoBehaviour
         {
             ReturnField();
         }
-
     }
 
     private void ReloadScene()
@@ -349,5 +371,8 @@ public class CSceneFlowManager : MonoBehaviour
         _returnStageCoach.SetActive(true);
     }
 
-
+    public void SaveSkillData(Dictionary<string, IReadOnlyList<CSkillDataSO>> skills)
+    {
+        _equipSkill = skills;
+    }
 }

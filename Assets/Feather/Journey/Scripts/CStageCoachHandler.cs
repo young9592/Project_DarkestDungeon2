@@ -135,7 +135,7 @@ public class CStageCoachHandler : MonoBehaviour
 
         if (_coachState == ECoachState.Run)
         {
-            _currentSpeed = Mathf.Clamp(_currentSpeed + 0.05f, 0, _maxSpeed);
+            _currentSpeed = Mathf.Clamp(_currentSpeed + 0.2f, 0, _maxSpeed);
 
             moveVec = new Vector3(0, 0, _currentSpeed);
 

@@ -3889,7 +3889,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _entityRoot: {fileID: 977538913}
-  _enemyPartyPreset: {fileID: 11400000, guid: 13c623348b0a8ab46852d53e12daf48a, type: 2}
+  _enemyPartyPreset: {fileID: 11400000, guid: 8af1ceece1a2c6e4db4defc89f29b1a9, type: 2}
   _enemyRankPosition:
   - {fileID: 262786187}
   - {fileID: 494506457}
@@ -11761,6 +11761,30 @@ MonoBehaviour:
   _backHoldLine: {fileID: 5295209646528483796, guid: 5f7212ab91175a741bd190157c69a53a, type: 3}
   _frontDefender: {fileID: 1384520688084823209, guid: 7c8c6fb7826d9ed47bc41a55e82fcbe3, type: 3}
   _backDefender: {fileID: 8530552397968558534, guid: b1cf7f8a7d88a6742bde8e1dc3aa2ac9, type: 3}
+  _frontPickAxe: {fileID: 3248265726064845412, guid: 92b5962cd979f1641a75a1d277b336f1, type: 3}
+  _frontDagger: {fileID: 1371893658535277506, guid: c21508ee9417ffe4fa3dd5a6f4c96aec, type: 3}
+  _backDagger: {fileID: 3223167630474023758, guid: 97c2044a5b1154d48a32b6b0cd81f8cb, type: 3}
+  _daggerHitEffect: {fileID: 4412159598845633692, guid: 88694e25652a7d6469ba6b5569aac970, type: 3}
+  _frontAbsinthe: {fileID: 2571809828368259660, guid: 164bc31c9fccf1042921851c7499087a, type: 3}
+  _backAbsinthe: {fileID: 1798935095162563416, guid: 05cc6a4fd6555f542831360b8e292a1d, type: 3}
+  _frontFlashingDagger: {fileID: 1371893658535277506, guid: 0e268d1d9d29d7742a8b39fcb56e3d7d, type: 3}
+  _backFlashingDagger: {fileID: 3223167630474023758, guid: 9bb04ab09c722924aba6f5f914616217, type: 3}
+  _backPoisonDart: {fileID: 4456737382689222790, guid: 59f187b75f4703b48a0bebc79968bda0, type: 3}
+  _poisonDartEffect: {fileID: 3981132971973093680, guid: 9f7edee6b4938ca4983c2d29848127cd, type: 3}
+  _backBattlefieldMedicine: {fileID: 8524927632426153681, guid: 36db99097a9417b479df78f00b0780ad, type: 3}
+  _hitNoxiousBlast: {fileID: 7592062332842262075, guid: b60f843b253236c40bdbf4b0927fdebf, type: 3}
+  _hitBlindingGas: {fileID: 8228944969617578955, guid: 9d42a8eabbc4cbf469636b7cad3c48ea, type: 3}
+  _frontIncision: {fileID: 1480561062707049091, guid: 212932813cc4dbe42af81895f31fd922, type: 3}
+  _handPrevention: {fileID: 9197164865206433740, guid: 8aebab136dd3f28409ce1a91db102522, type: 3}
+  _backPrevention: {fileID: 8524927632426153681, guid: d865562e890aa2f43b920b814c068270, type: 3}
+  _denialMeleeEffect: {fileID: 8348019806997462856, guid: 7d1385af9b86322409dfe01b63f65172, type: 3}
+  _denialRangeEffect: {fileID: 1238247137853638447, guid: db479608a0dbac4438ce02efeae975df, type: 3}
+  _denialHealEffect: {fileID: 7088129349301195982, guid: f84cdc90b22d5454bb6cd5c44b097e81, type: 3}
+  _denialStressEffect: {fileID: 2612921437416958284, guid: 587bb6889fa6e7540ad1cbca0e2319b5, type: 3}
+  _overwhelmingAnguishHitEffect: {fileID: 1349027231040677804, guid: c99ebf5dc107f694dbd7cf9e1caf4855, type: 3}
+  _overwhelmingAnguishBackEffect: {fileID: 7698618515079694755, guid: e997d5a85020340479116218727e701b, type: 3}
+  _paralyzingFearEffect: {fileID: 4268810999740439381, guid: 132c752b7c2d5dd458b90de07c8133e9, type: 3}
+  _cripplingDoubtEffect: {fileID: 6041433991634258668, guid: 2acdf02863aedb247afb1503caa9e8b4, type: 3}
 --- !u!1 &1304939398
 GameObject:
   m_ObjectHideFlags: 0
@@ -15206,7 +15230,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1629014585}
   m_Father: {fileID: 384005850}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -15348,6 +15373,56 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1611134590}
   m_CullTransparentMesh: 1
+--- !u!1 &1629014584
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1629014585}
+  - component: {fileID: 1629014586}
+  m_Layer: 5
+  m_Name: backEffectRoot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1629014585
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1629014584}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1607395483}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1629014586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1629014584}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcf4fb53bd8254843898fc88a07602c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _effectList: []
+  _destroyTime: 2
 --- !u!1001 &1632625078
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -1,4 +1,6 @@
 
+using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 
@@ -39,7 +41,7 @@ public class CTheInnUpgrade : MonoBehaviour
     {
         UpdateHeroSkill(_currentHeroIndex);
     }
-  
+
     public bool TryOpenTraining()
     {
         if (_heroInnMastery == null)
@@ -52,6 +54,66 @@ public class CTheInnUpgrade : MonoBehaviour
             Debug.Log("강화 시스템 찾을 수 없음");
             return false;
         }
+
+        Dictionary<string, IReadOnlyList<CSkillDataSO>> equipSkills = CSceneFlowManager.Instance.EquipSkills;
+
+        
+        for (int i = 0; i < _heroData.Length; i++)
+        {
+
+            if (equipSkills.TryGetValue(_heroData[i].Id, out IReadOnlyList<CSkillDataSO> skillList))
+            {
+                if (i == 0)
+                {            
+                    for (int j = 0; j < _heroSkill0.Length; j++)
+                    {
+                        _heroSkill0[j] = null;
+                        _heroSkill0[j] = (CHeroSkillSO)skillList[j];
+
+                        CPrint.Log($"SkillName {_heroSkill0[j].SkillName}");
+                    }
+                }
+                if (i == 1)
+                {
+                    
+                    for (int j = 0; j < _heroSkill1.Length; j++)
+                    {
+                        _heroSkill1[j] = null;
+
+                        _heroSkill1[j] = (CHeroSkillSO)skillList[j];
+
+                        CPrint.Log($"SkillName {_heroSkill1[j].SkillName}");
+                    }
+                }
+                if (i == 2)
+                {
+                    
+                    for (int j = 0; j < _heroSkill2.Length; j++)
+                    {
+                        _heroSkill2[j] = null;
+
+                        _heroSkill2[j] = (CHeroSkillSO)skillList[j];
+
+                        CPrint.Log($"SkillName {_heroSkill2[j].SkillName}");
+                    }
+                }
+                if (i == 3)
+                {
+                    
+                    for (int j = 0; j < _heroSkill3.Length; j++)
+                    {
+                        _heroSkill3[j] = null;
+
+                        _heroSkill3[j] = (CHeroSkillSO)skillList[j];
+
+                        CPrint.Log($"SkillName {_heroSkill3[j].SkillName}");
+                    }
+                }
+
+            }
+
+        }
+
 
         bool result = _heroInnMastery.TryOpenTraining();
         Debug.Log("강화 시작 결과: " + result);

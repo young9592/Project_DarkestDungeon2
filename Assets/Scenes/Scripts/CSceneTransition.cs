@@ -9,7 +9,8 @@ public class CSceneTransition : MonoBehaviour
     {
         None,
         EncounterCombat,
-        //TODO
+        CombatEnd,
+        EnterInn,
     }
 
     #region Inspector
@@ -23,61 +24,96 @@ public class CSceneTransition : MonoBehaviour
 
     public IEnumerator CoFadeOut(ESceneId prevId, ESceneId nextId, GameObject loadPanel)
     {
-        // TODO : 각 연출마다 다른 방향으로 진행
         if ((prevId == ESceneId.Valley || prevId == ESceneId.Sprawl) && nextId == ESceneId.Battle)
         {
-            loadPanel.GetComponent<Image>().material = _fadeMaterials[0];
+            loadPanel.GetComponent<Image>().material = _fadeMaterials[1];
+            loadPanel.GetComponent<Image>().material.SetFloat("_direction", 1);
             _state = ECurrentState.EncounterCombat;
+        }
+        else if ((prevId == ESceneId.Battle && (nextId == ESceneId.Valley || nextId == ESceneId.Sprawl)))
+        {
+            loadPanel.GetComponent<Image>().material = _fadeMaterials[0];
+            loadPanel.GetComponent<Image>().material.SetFloat("_direction", 1);
+            _state = ECurrentState.CombatEnd;
+        }
+        else if ((prevId == ESceneId.Valley || prevId == ESceneId.Sprawl) && nextId == ESceneId.Inn)
+        {
+            loadPanel.GetComponent<Image>().material = _fadeMaterials[1];
+            loadPanel.GetComponent<Image>().material.SetFloat("_direction", 1);
+            _state = ECurrentState.EnterInn;
         }
         else
         {
             loadPanel.GetComponent<Image>().material = _fadeMaterials[0];
+            loadPanel.GetComponent<Image>().material.SetFloat("_direction", 0);
             _state = ECurrentState.None;
         }
 
 
         Material mat = loadPanel.GetComponent<Image>().material;
         int percent = Shader.PropertyToID("_percent");
-        loadPanel.SetActive(true);
 
-        float delay = 1.5f;
+        float delay = 1f;
         float nextTime = Time.time + delay;
 
         while (nextTime > Time.time)
         {
-            float t = Mathf.Clamp01(1f - (nextTime - Time.time) / delay);
+            float t;
+
+            switch (_state)
+            {
+                case ECurrentState.EncounterCombat:
+                case ECurrentState.CombatEnd:
+                case ECurrentState.EnterInn:
+                    t = Mathf.Clamp01((nextTime - Time.time) / delay);
+                    break;
+                default:
+                    t = Mathf.Clamp01(1f - (nextTime - Time.time) / delay);
+                    break;
+            }
+
             mat.SetFloat(percent, t);
             yield return null;
         }
 
-        mat.SetFloat(percent, 1f);
     }
 
     public IEnumerator CoFadeIn(ESceneId prevId, ESceneId nextId, GameObject loadPanel)
     {
-        // TODO : 각 연출마다 다른 방향으로 진행
         if ((prevId == ESceneId.Valley || prevId == ESceneId.Sprawl) && nextId == ESceneId.Battle)
         {
-            loadPanel.GetComponent<Image>().material = _fadeMaterials[1];
+            loadPanel.GetComponent<Image>().material = _fadeMaterials[2];
             _state = ECurrentState.EncounterCombat;
+        }
+        else if ((prevId == ESceneId.Battle && (nextId == ESceneId.Valley || nextId == ESceneId.Sprawl)))
+        {
+            loadPanel.GetComponent<Image>().material = _fadeMaterials[0];
+            loadPanel.GetComponent<Image>().material.SetFloat("_direction", 0);
+            _state = ECurrentState.CombatEnd;
+        }
+        else if ((prevId == ESceneId.Valley || prevId == ESceneId.Sprawl) && nextId == ESceneId.Inn)
+        {
+            loadPanel.GetComponent<Image>().material = _fadeMaterials[1];
+            loadPanel.GetComponent<Image>().material.SetFloat("_direction", 0);
+            _state = ECurrentState.EnterInn;
         }
         else
         {
             loadPanel.GetComponent<Image>().material = _fadeMaterials[0];
+            loadPanel.GetComponent<Image>().material.SetFloat("_direction", 0);
             _state = ECurrentState.None;
         }
 
 
         Material mat = loadPanel.GetComponent<Image>().material;
         int percent = Shader.PropertyToID("_percent");
-        loadPanel.SetActive(true);
 
         float delay = 2f;
         float nextTime = Time.time + delay;
 
         while (nextTime > Time.time)
         {
-            float t = 0;
+            float t;
 
             switch (_state)
             {

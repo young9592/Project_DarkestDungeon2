@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0b477d65fd85814282aa653d72e352f, type: 3}
   m_Name: SkillSO_Whipper_InfernalTaskmaster
   m_EditorClassIdentifier: 
-  _skillName: Infernal Taskmaster
+  _skillName: "\uC5C5\uD654\uC758 \uAC10\uB3C5\uAD00"
   _skillIcon: {fileID: 0}
   _useableRank: 7
-  _targetableRank: 15
+  _targetableRank: -1
   _isGroupTarget: 1
   _cooldown: 0
   _effectList:

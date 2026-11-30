@@ -84,7 +84,14 @@ public class CHeroParty : MonoBehaviour
 
             CPlayer hero = heroPrefab.GetComponent<CPlayer>();
 
-            hero.TryEquipLoadout(_heroPartyPreset.Members[i].Loadout);
+            if (gameObject.scene.name == "Battle")
+            {
+                
+            }
+            else
+            {
+                hero.TryEquipLoadout(_heroPartyPreset.Members[i].Loadout);
+            }
 
             // 리스트 추가
             _heroList.Add(hero);

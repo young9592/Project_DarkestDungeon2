@@ -450,6 +450,10 @@ public class CCombatCameraManager : MonoBehaviour
                 {
                     _combatUI.DrawRiposteSkillEffect("노상강도", actor, riposteEntity);
                 }
+                else if (riposteEntity.EntityData.Id == "hero_man_at_arms")
+                {
+                    _combatUI.DrawRiposteSkillEffect("중보병", actor, riposteEntity);
+                }
             }
             else
             {
@@ -460,11 +464,9 @@ public class CCombatCameraManager : MonoBehaviour
                 actor.gameObject.GetComponentInChildren<Animator>().speed = 0f;
                 (riposteEntity as CEnemy).TryExecuteConfiguredRiposte(actor);
 
-                CSkillDataSO skillDataSO = riposteEntity.RiposteSkill;
-
-                if (skillDataSO != null)
+                if (riposteEntity.EntityData.Id == "")
                 {
-                    _combatUI.DrawRiposteSkillEffect(skillDataSO.SkillName, actor, riposteEntity);
+                    _combatUI.DrawRiposteSkillEffect("", actor, riposteEntity);
                 }
             }
 
